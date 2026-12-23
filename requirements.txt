@@ -1,0 +1,41 @@
+# Thesis: Energy Sufficiency, Demand Flexibility and Power System Reliability
+# Python environment for the residential demand model (NEDT 2025 profiles).
+# Tested target: macOS on Apple Silicon, Python 3.12 (3.13 also works).
+# All packages below ship native arm64 wheels, so no compilers are needed.
+
+# --- Core data handling -----------------------------------------------------
+numpy>=2.1            # arrays: hourly profiles (8,760 values per home)
+pandas>=2.2           # loading the 327 CSVs, dwelling counts, aggregation
+pyarrow>=17.0         # fast Parquet files: cache all profiles in one file
+openpyxl>=3.1         # read Excel files from CSO, SEAI and EirGrid
+
+# --- Analysis and modelling -------------------------------------------------
+scipy>=1.14           # statistics, curve fitting (S-curve uptake forecasts)
+scikit-learn>=1.5     # clustering of typical days, regression on temperature
+statsmodels>=0.14.4   # regression with confidence intervals for validation
+
+# --- Optimisation (demand flexibility: smart EV charging, load shifting) ----
+pulp>=2.9             # write linear programmes in plain Python
+highspy>=1.7          # HiGHS solver, fast and native on Apple Silicon
+
+# --- Calendar and time handling ---------------------------------------------
+holidays>=0.60        # Irish public holidays, for weekday/weekend/holiday day types
+
+# --- Scenario settings and progress ------------------------------------------
+pyyaml>=6.0           # one short settings file per scenario
+tqdm>=4.66            # progress bars when looping over hundreds of profiles
+
+# --- Plotting -------------------------------------------------------------------
+matplotlib>=3.9       # thesis figures: load duration curves, daily profiles
+seaborn>=0.13         # heatmaps (hour x day) and quick statistical plots
+
+# --- Notebooks in VS Code ------------------------------------------------------
+jupyterlab>=4.2       # exploratory notebooks
+ipykernel>=6.29       # lets VS Code run notebooks in this environment
+
+# --- Testing ------------------------------------------------------------------
+pytest>=8.3           # checks, e.g. aggregation totals match the input data
+
+# --- Optional (uncomment if needed later) ----------------------------------------
+# entsoe-py>=0.6      # ENTSO-E Transparency Platform API (needs a free API key)
+# requests>=2.32      # download data files from EirGrid or CSO directly
